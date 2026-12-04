@@ -88,13 +88,13 @@ export default function MmaEventView({ lobbyId, lobbyName, tournamentId, userId,
       : (translate(lang, "mmaEventView.thePickWasNotSavedRefreshAndCheckThe"))); }
     finally { setSaving(null); }
   };
-  return <div className="mx-auto min-h-screen max-w-lg bg-slate-50 pb-24 shadow-2xl">
+  return <div className="mx-auto min-h-screen max-w-lg bg-slate-50 pb-24 border-x border-slate-100">
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white p-6">
       <button onClick={onBack} className="mb-3 flex min-h-10 items-center gap-2 text-xs font-bold text-slate-500">
         <ArrowLeft className="h-4 w-4" />{lobbyName}
       </button>
       <div className="flex items-center justify-between gap-3">
-        <h1 className="min-w-0 text-2xl font-black italic tracking-tight text-slate-950">{title}</h1>
+        <h1 className="pb-display min-w-0 break-words text-3xl uppercase">{title}</h1>
         <button type="button" onClick={() => setShowRules(true)} aria-haspopup="dialog" aria-expanded={showRules}
           aria-label={translate(lang, "mmaEventView.rulesAndScoring")}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-100 bg-white text-slate-500 shadow-sm transition-colors hover:border-slate-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fan-primary">
@@ -117,7 +117,7 @@ export default function MmaEventView({ lobbyId, lobbyName, tournamentId, userId,
       </label>}
       <div className="flex flex-wrap items-center gap-2">
         {section === 'matches' && (['all', 'missing'] as const).map(value => <button key={value} onClick={() => setPickFilter(value)}
-          className={'min-h-11 rounded-full px-4 py-1.5 text-[10px] font-black transition-colors ' + (filter === value ? 'bg-fan-primary text-fan-snow shadow-lg shadow-fan-soft' : 'border border-slate-100 bg-white text-slate-500 hover:border-slate-200')}>
+          className={'min-h-11 rounded-full px-4 py-1.5 text-[10px] font-black transition-colors ' + (filter === value ? 'bg-fan-ink text-fan-snow' : 'border border-slate-100 bg-white text-slate-500 hover:border-slate-200')}>
           {value === 'all' ? (translate(lang, 'mmaSeason.upcoming'))
             : (translate(lang, "app.missing")) + (data ? ' (' + missingCount + ')' : '')}
         </button>)}

@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Fan Tipovačka",
-  "short_name": "Fan Tipovačka",
+  "name": "PickBravo",
+  "short_name": "PickBravo",
   "description": "Tipuj sportovní výsledky s partou, sleduj body a společné pořadí.",
   "lang": "cs",
   "start_url": "/",

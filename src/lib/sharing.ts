@@ -108,7 +108,7 @@ export const renderShareCard = async (input: ShareCardInput) => {
 
   context.fillStyle = '#0f172a';
   context.font = '900 42px system-ui';
-  context.fillText('TIPOVAČKA', 80, 110);
+  context.fillText('PickBravo', 80, 110);
   context.fillStyle = accentColor;
   context.font = '800 24px system-ui';
   context.fillText(SHARE_CARD_LABELS[input.type].toUpperCase(), 80, 158);

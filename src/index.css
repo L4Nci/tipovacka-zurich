@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-latin-800.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-latin-ext-800.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
 @theme {
   --color-fan-primary: #24618C;
   --color-fan-primary-hover: #1B4D71;
@@ -7,4 +24,41 @@
   --color-fan-coral: #FD614B;
   --color-fan-snow: #FEFDFE;
   --color-fan-ink: #0F172A;
+}
+
+.brand-wordmark {
+  color: var(--color-fan-ink);
+  font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-wordmark > span {
+  color: var(--color-fan-primary);
+}
+
+.pb-display {
+  font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: #0F172A;
+}
+
+.pb-action {
+  background-color: #FD614B;
+  color: #0F172A;
+}
+
+.pb-action:not(:disabled):hover {
+  background-color: #F45742;
+}
+
+.pb-lobby-form :is(input:not([type="radio"]):not([type="checkbox"]), textarea, select) {
+  background-color: #F4F7FA;
+  border-color: #DCE4EF;
 }

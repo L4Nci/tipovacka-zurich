@@ -172,15 +172,11 @@ export default function LeaderboardScreen({
           {leaderboardWithStreaks.map((p, i) => {
             const pTeamInfo = resolveLeaderboardPickTeam(p, teams, winnerPickerTeams);
             const hasCorrectChampionPick = hasAwardedTournamentWinner(p, officialWinnerTeam?.id);
-            const rankTone = i === 0 ? 'bg-yellow-400 text-yellow-900' :
-              i === 1 ? 'bg-slate-300 text-slate-700' :
-              i === 2 ? 'bg-amber-600 text-amber-50' :
-              'bg-slate-100 text-slate-500';
 
             return (
               <div
                 key={p.id}
-                className={`bg-white rounded-2xl border shadow-sm p-4 transition-colors ${p.id === user.id ? 'border-red-200 bg-red-50/40' : 'border-slate-100'}`}
+                className={`rounded-2xl border border-slate-200 p-4 transition-colors ${p.id === user.id ? 'bg-fan-soft' : 'bg-white'}`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <button
@@ -192,7 +188,7 @@ export default function LeaderboardScreen({
                       ? (translate(lang, "leaderboardScreen.openSProfile", { value1: p.username }))
                       : undefined}
                   >
-                    <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-black shadow-sm ${rankTone}`}>
+                    <div className="pb-display w-8 shrink-0 text-center text-2xl" style={{ color: '#24618C' }}>
                       {i + 1}
                     </div>
                     <UserAvatar player={p} size="md" />
@@ -233,7 +229,7 @@ export default function LeaderboardScreen({
                     </div>
                   </button>
                   <div className="text-right shrink-0">
-                    <p className="text-2xl font-black text-slate-900 leading-none">{p.total_points ?? 0}</p>
+                    <p className="pb-display text-3xl">{p.total_points ?? 0}</p>
                     <p className="text-[9px] font-black uppercase text-slate-400 mt-1">{t.pts}</p>
                   </div>
                 </div>

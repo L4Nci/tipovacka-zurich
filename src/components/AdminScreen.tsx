@@ -77,7 +77,7 @@ const AdminMatchCard: React.FC<{
           <TeamFlag code={match.home_flag || match.home_team_id} className="w-12 h-8 mb-1" />
           <div className="flex items-center gap-1">
             <button onClick={() => setAdminH(Math.max(0, adminH - 1))} className="w-8 h-8 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center font-bold text-slate-600 active:scale-90 transition-colors">-</button>
-            <span className="text-xl font-black w-6 text-center text-slate-900 transition-colors">{adminH}</span>
+            <span className="pb-display text-3xl w-6 text-center transition-colors">{adminH}</span>
             <button onClick={() => setAdminH(adminH + 1)} className="w-8 h-8 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center font-bold text-slate-600 active:scale-90 transition-colors">+</button>
           </div>
         </div>
@@ -88,7 +88,7 @@ const AdminMatchCard: React.FC<{
           <TeamFlag code={match.away_flag || match.away_team_id} className="w-12 h-8 mb-1" />
           <div className="flex items-center gap-1">
             <button onClick={() => setAdminA(Math.max(0, adminA - 1))} className="w-8 h-8 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center font-bold text-slate-600 active:scale-90 transition-colors">-</button>
-            <span className="text-xl font-black w-6 text-center text-slate-900 transition-colors">{adminA}</span>
+            <span className="pb-display text-3xl w-6 text-center transition-colors">{adminA}</span>
             <button onClick={() => setAdminA(adminA + 1)} className="w-8 h-8 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center font-bold text-slate-600 active:scale-90 transition-colors">+</button>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function AdminScreen({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 20 }}
     >
-      <h2 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+      <h2 className="pb-display mb-4 flex items-center gap-2 text-3xl uppercase">
         <ShieldCheck className="w-4 h-4" /> {t.adminControls}
       </h2>
 

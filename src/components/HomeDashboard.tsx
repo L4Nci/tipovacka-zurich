@@ -380,7 +380,7 @@ const LobbyWorldCard = ({
       : copy?.cta || (translate(lang, "homeDashboard.openLobby"));
   const cardHeight = isCompleted ? 'min-h-[236px]' : 'min-h-[264px]';
   const ctaStyle = isActionable
-    ? 'border border-fan-primary bg-fan-primary text-fan-snow shadow-sm hover:bg-fan-primary-hover'
+    ? 'pb-action'
     : isCompleted
       ? 'border border-slate-300 bg-white/75 text-slate-900 shadow-none backdrop-blur-sm hover:bg-white'
       : isQuietLobbyAction
@@ -423,7 +423,7 @@ const LobbyWorldCard = ({
 
       <div className={`pointer-events-none relative z-20 flex ${cardHeight} flex-col p-5`}>
         <div className="min-w-0 max-w-[88%]">
-          <h3 className="break-words text-xl font-black uppercase leading-tight text-slate-950">{lobby.name}</h3>
+          <h3 className="pb-display break-words text-2xl uppercase">{lobby.name}</h3>
           <p className="mt-1 text-[10px] font-black uppercase tracking-[0.12em] text-slate-500">
             {tipsterLabel}
           </p>
@@ -660,7 +660,7 @@ export function HomeDashboard({
   return (
     <main className="flex flex-1 flex-col p-4 sm:p-6">
       <section aria-labelledby="home-lobbies-title">
-        <h2 className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">
+        <h2 className="pb-display mb-3 text-3xl uppercase">
           <span id="home-lobbies-title">{translate(lang, "homeDashboard.yourLobbies")}</span>
         </h2>
         {membershipNotices}
