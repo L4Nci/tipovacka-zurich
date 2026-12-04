@@ -108,7 +108,7 @@ export function MmaFightCard({ fight, fighters, prediction, community, members, 
         {winner ? (translate(lang, "mmaFightCard.winner")) + winner.name : state}
         {resultMethod && <span className="mt-1 block text-xs font-normal text-slate-500">{resultMethod}{fight.finish_round ? ' · ' + fight.finish_round + (translate(lang, "mmaFightCard.round")) : ''}</span>}
       </p> : open ? <button type="button" disabled={selected === null || busy || saved} onClick={() => selected !== null && void onSave(selected, methodEnabled ? selectedMethod : null)}
-        className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-fan-primary px-4 py-3 text-sm font-black text-fan-snow transition-colors hover:bg-fan-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fan-primary disabled:bg-slate-100 disabled:text-slate-400">
+        className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl pb-action px-4 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fan-primary disabled:bg-slate-100 disabled:text-slate-400">
         {saved && <CheckCircle2 className="h-4 w-4" />}
         {busy ? (translate(lang, "authScreen.saving")) : saved ? (translate(lang, "mmaFightCard.predictionSaved"))
           : prediction ? (translate(lang, "mmaFightCard.updatePrediction")) : (translate(lang, "mmaFightCard.savePrediction"))}

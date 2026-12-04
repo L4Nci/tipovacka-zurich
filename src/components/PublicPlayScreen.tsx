@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { intlLocale, locales, supportedLocales, translate, type Locale } from '../i18n/index.ts';
 import { formatTipsterCount } from '../lib/homeDashboard.ts';
 import type { PublicCompetition } from '../lib/publicCompetitions.ts';
-import { BrandMark } from './BrandMark.tsx';
+import { BrandMark, BrandWordmark } from './BrandMark.tsx';
 import './PublicPlayScreen.css';
 
 /** Props-only view: opening a card cannot create a profile, membership or pick. */
@@ -30,7 +30,7 @@ export function PublicPlayScreen({
   return <main className="public-play">
     <header className="public-play-header">
       <a href="/play" className="public-play-brand" onClick={event => { event.preventDefault(); onSelect(null); }}>
-        <BrandMark /><span>Fan <strong>Tipovačka</strong></span>
+        <BrandMark /><BrandWordmark />
       </a>
       <label className="public-play-language">
         <span className="sr-only">{translate(lang, 'langSelect')}</span>

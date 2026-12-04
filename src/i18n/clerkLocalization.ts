@@ -12,6 +12,22 @@ const createPasswordPlaceholder = {
 // Apply a narrow, stable override without modifying the installed package.
 const withGameOverrides = (locale: Locale, resource: ClerkLocalization): ClerkLocalization => ({
   ...resource, formFieldInputPlaceholder__signUpPassword: createPasswordPlaceholder[locale],
+  signIn: {
+    ...resource.signIn,
+    start: {
+      ...resource.signIn.start,
+      title: resource.signIn.start.title?.replace('{{applicationName}}', 'PickBravo'),
+      titleCombined: resource.signIn.start.titleCombined?.replace('{{applicationName}}', 'PickBravo'),
+    },
+  },
+  signUp: {
+    ...resource.signUp,
+    start: {
+      ...resource.signUp.start,
+      subtitle: resource.signUp.start.subtitle?.replace('{{applicationName}}', 'PickBravo'),
+      subtitleCombined: resource.signUp.start.subtitleCombined?.replace('{{applicationName}}', 'PickBravo'),
+    },
+  },
 });
 const resources: Partial<Record<Locale, ClerkLocalization>> = {
   cs: withGameOverrides('cs', csCZ), en: withGameOverrides('en', enUS),

@@ -39,7 +39,7 @@ export default function InviteShareDialog({
     setError('');
     try {
       const result = await shareOrCopy({
-        title: `Tipovačka · ${lobbyName}`,
+        title: `PickBravo · ${lobbyName}`,
         text: translate(lang, "inviteShareDialog.joinTheLobby", { value1: lobbyName }),
         url: inviteUrl
       });

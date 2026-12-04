@@ -1,7 +1,7 @@
 import { translate, locales, supportedLocales, type Locale } from '../i18n/index.ts';
 import { SignIn, SignUp } from '@clerk/react';
 import { useState, type ReactNode } from 'react';
-import { BrandMark } from './BrandMark.tsx';
+import { BrandMark, BrandWordmark } from './BrandMark.tsx';
 import type { AuthStatus } from '../types.ts';
 import './AuthScreen.css';
 
@@ -67,7 +67,7 @@ export default function AuthScreen({
     <AuthShell>
       <div className="auth-brand mb-6 flex flex-col items-center text-center">
         <BrandMark className="mb-4 h-14 w-14" />
-        <h1 className="auth-wordmark"><span>Fan</span> Tipovačka</h1>
+        <h1 className="auth-wordmark"><BrandWordmark /></h1>
         <p className="auth-tagline mt-2 text-sm font-semibold">{translate(lang, "authScreen.predictMatchesBeatYourFriends")}</p>
       </div>
       <div className="auth-languages mb-5 flex justify-center gap-2 text-sm font-semibold">

@@ -1,5 +1,6 @@
 import { translate, getMessages, normalizeLocale, loadLocaleResources, type Locale } from './i18n/index.ts';
 import { LocalizedText, useLocale } from './i18n/LocaleProvider.tsx';
+import { BrandMark, BrandWordmark } from './components/BrandMark.tsx';
 import React, { Component, Suspense, lazy, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -407,7 +408,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
                   >
                     <ChevronDown className="w-4 h-4 text-slate-600" />
                   </button>
-                  <div className="w-10 h-10 bg-white rounded-xl border border-slate-200 flex items-center justify-center text-2xl font-black text-slate-900 shadow-sm transition-colors">
+                  <div className="w-10 h-10 bg-white rounded-xl border border-slate-200 flex items-center justify-center pb-display text-3xl transition-colors">
                     {home}
                   </div>
                   <button 
@@ -431,7 +432,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
                   >
                     <ChevronDown className="w-4 h-4 text-slate-600" />
                   </button>
-                  <div className="w-10 h-10 bg-white rounded-xl border border-slate-200 flex items-center justify-center text-2xl font-black text-slate-900 shadow-sm transition-colors">
+                  <div className="w-10 h-10 bg-white rounded-xl border border-slate-200 flex items-center justify-center pb-display text-3xl transition-colors">
                     {away}
                   </div>
                   <button 
@@ -457,7 +458,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
               disabled={isLocked || drawPredictionBlocked || isSaving}
               className={`w-full py-4 rounded-2xl font-black shadow-lg transition-all disabled:shadow-none flex items-center justify-center gap-2 ${
                 isLocked ? 'bg-slate-100 text-slate-400' :
-                showSuccess ? 'bg-green-500 text-white shadow-green-100' : 'bg-fan-primary text-fan-snow shadow-fan-soft'
+                showSuccess ? 'bg-green-500 text-white shadow-green-100' : 'pb-action'
               }`}
             >
               {isSaving ? (
@@ -567,7 +568,7 @@ export const MatchCard: React.FC<MatchCardProps> = ({
 };
 
 const AuthenticatedAppSkeleton = ({ t, error, onRetry }: { t: any, error: string, onRetry: () => void }) => (
-  <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto shadow-2xl transition-colors duration-300">
+  <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto border-x border-slate-100 transition-colors duration-300">
     <header className="bg-white p-6 sticky top-0 z-50 border-b border-slate-100 transition-colors">
       <div className="flex items-center justify-between">
         <div className="h-7 w-44 rounded-xl bg-slate-100 motion-safe:animate-pulse" />
@@ -734,10 +735,10 @@ const LobbyContextFallback = ({
 }) => {
   const { locale: lang } = useLocale();
   return (
-  <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto shadow-2xl transition-colors duration-300">
+  <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto border-x border-slate-100 transition-colors duration-300">
     <header className="bg-white p-6 sticky top-0 z-50 border-b border-slate-100">
-      <h1 className="text-2xl font-black text-slate-900 leading-none tracking-tighter italic uppercase">
-        FAN TIPOVAČKA
+      <h1 className="flex items-center gap-2 text-2xl leading-none">
+        <BrandMark className="size-6 shrink-0" /><BrandWordmark />
       </h1>
     </header>
     <main className="p-4" aria-busy={loading}>
@@ -793,7 +794,7 @@ const TournamentWinnerScreen = ({
     animate={{ opacity: 1, x: 0 }}
     exit={{ opacity: 0, x: 20 }}
   >
-    <h2 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+    <h2 className="pb-display mb-4 flex items-center gap-2 text-3xl uppercase">
       <TrophyIcon className="w-4 h-4" /> {t.tournamentWinner}
     </h2>
     <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 transition-colors">
@@ -2545,7 +2546,7 @@ export default function App() {
 
   if (tab === 'profile') {
     return (
-      <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto shadow-2xl transition-colors duration-300 animate-fade-in">
+      <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto border-x border-slate-100 transition-colors duration-300 animate-fade-in">
         <header className="bg-white p-6 sticky top-0 z-50 border-b border-slate-100 transition-colors">
           <div className="flex justify-between items-center mr-1">
             <div className="flex items-center gap-3">
@@ -2557,7 +2558,7 @@ export default function App() {
                 <ChevronRight className="w-4 h-4 rotate-180" />
               </button>
               <div>
-                <h1 className="text-2xl font-black text-slate-900 leading-none tracking-tighter italic uppercase transition-colors">{t.profile}</h1>
+                <h1 className="pb-display text-3xl uppercase">{t.profile}</h1>
                 <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
                   {translate(lang, "app.globalAccount")}
                 </p>
@@ -2635,14 +2636,16 @@ export default function App() {
 
   if (lobbyNavigationViewState === 'home') {
     return (
-      <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto shadow-2xl transition-colors duration-300 animate-fade-in flex flex-col">
+      <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto border-x border-slate-100 transition-colors duration-300 animate-fade-in flex flex-col">
         <header className="bg-white p-6 sticky top-0 z-50 border-b border-slate-100 transition-colors">
           <div className="flex justify-between items-center mr-1">
             <div 
               className="cursor-pointer active:opacity-70 transition-opacity"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-               <h1 className="text-2xl font-black text-slate-900 leading-none tracking-tighter italic uppercase transition-colors">FAN TIPOVAČKA</h1>
+               <h1 className="flex items-center gap-2 text-2xl leading-none">
+                 <BrandMark className="size-6 shrink-0" /><BrandWordmark />
+               </h1>
             </div>
             <button 
               onClick={() => setTab('profile')}
@@ -2748,8 +2751,8 @@ export default function App() {
                         prizeSelection
                       )
                     );
-                  }} className="space-y-3">
-                    <h4 className="text-[10px] font-black text-slate-700 uppercase tracking-wider">{translate(lang, "app.createALobby")}</h4>
+                  }} className="pb-lobby-form space-y-3">
+                    <h4 className="pb-display text-3xl uppercase">{translate(lang, "app.createALobby")}</h4>
                     <div>
                       <label className="block text-[9px] text-slate-400 font-bold uppercase mb-1">{translate(lang, "app.lobbyName")}</label>
                       <input 
@@ -2938,7 +2941,7 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={isLobbyMutationSubmitting}
-                      className="w-full py-2.5 bg-fan-primary hover:bg-fan-primary-hover disabled:bg-slate-200 disabled:cursor-wait text-fan-snow text-[10px] font-black uppercase tracking-wider rounded-xl transition-colors active:scale-95 transition-transform cursor-pointer"
+                      className="w-full py-2.5 pb-action disabled:bg-slate-200 disabled:cursor-wait text-[10px] font-black uppercase tracking-wider rounded-xl transition-colors active:scale-95 transition-transform cursor-pointer"
                     >
                       {isLobbyMutationSubmitting ? translate(lang, "officialEventView.joining") : translate(lang, "app.join")}
                     </button>
@@ -2956,7 +2959,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto shadow-2xl transition-colors duration-300 animate-fade-in">
+    <div className="min-h-screen bg-slate-50 pb-24 max-w-lg mx-auto border-x border-slate-100 transition-colors duration-300 animate-fade-in">
       <header className="bg-white p-6 sticky top-0 z-50 border-b border-slate-100 transition-colors">
           <div className="flex justify-between items-center mr-1">
             <div className="flex items-center gap-3">
@@ -2987,7 +2990,9 @@ export default function App() {
               className="cursor-pointer active:opacity-70 transition-opacity"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-               <h1 className="text-2xl font-black text-slate-900 leading-none tracking-tighter italic uppercase transition-colors">FAN TIPOVAČKA</h1>
+               <h1 className="flex items-center gap-2 text-2xl leading-none">
+                 <BrandMark className="size-6 shrink-0" /><BrandWordmark />
+               </h1>
             </div>
           </div>
           <button
@@ -3052,7 +3057,7 @@ export default function App() {
                 onClick={() => setMatchFilter(f.id)}
                 className={`flex-none px-4 py-1.5 rounded-full text-[10px] font-black transition-all ${
                   matchFilter === f.id 
-                    ? 'bg-fan-primary text-fan-snow shadow-lg shadow-fan-soft'
+                    ? 'bg-fan-ink text-fan-snow'
                     : 'bg-white text-slate-400 border-slate-100 border hover:border-slate-200'
                 }`}
               >
