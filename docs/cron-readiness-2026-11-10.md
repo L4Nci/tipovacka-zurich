@@ -74,6 +74,12 @@ zvoleného a ověřeného kanálu není důkaz funkčního dohledu.
 [Oficiální konfigurace cron-job.org](https://docs.cron-job.org/rest-api.html#jobnotificationsettings)
 popisuje tyto přepínače a kanály, včetně účtového e-mailu.
 
+> **Aktualizace 5. 12. 2026:** majitel zvolil Telegram jako kanál. Read-only check
+> z bodu 3 je navržen v [ops-sync-health-alerts.md](ops-sync-health-alerts.md)
+> (DB funkce + alert uvnitř Supabase, bez dalších Netlify kreditů). Čeká na
+> schválení; nic není zapnuto. E-mailová upozornění cron-job.org zůstávají vhodným
+> doplňkem pro případ výpadku Supabase.
+
 ## Čerstvost musí respektovat časovou osu sportu
 
 Příští kontrola má porovnávat `last_success_at`, `next_sync_at` a stav/čas karty,
