@@ -9,6 +9,18 @@
 [functions."billing-live-scheduled"]
   schedule = "5-59/10 * * * *"
 
+# Bezpečnostní hlavičky. CSP je zatím jen v režimu hlášení (Report-Only):
+# nic neblokuje, porušení se objeví v konzoli prohlížeče. Vynucení až po ověření.
+# Postup a seznam povolených domén: docs/security-headers.md
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.clerk.com https://flagcdn.com https://flagicons.lipis.dev https://crests.football-data.org https://assets.nhle.com https://commons.wikimedia.org https://upload.wikimedia.org https://d33t2v9cbr12gb.cloudfront.net https://www.thesportsdb.com https://r2.thesportsdb.com; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.clerk.accounts.dev https://*.clerk.com https://clerk-telemetry.com; frame-src https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-ancestors 'none'"
+
 [[redirects]]
   from = "/api/billing/live/*"
   to = "/.netlify/functions/billing-live/:splat"
