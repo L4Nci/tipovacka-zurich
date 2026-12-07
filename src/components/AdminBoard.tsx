@@ -82,9 +82,11 @@ export default function AdminBoard() {
 
       {error && <p role="alert" className="mt-3 rounded-2xl bg-red-50 p-3 text-xs font-semibold text-red-600">{error}</p>}
 
-      <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+      <div className="mt-4 lg:flex lg:items-start lg:gap-4">
+      <div className="flex min-w-0 flex-1 gap-3 overflow-x-auto pb-2 lg:grid lg:overflow-visible lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
+        style={{ '--cols': visibleStatuses.length } as React.CSSProperties}>
         {visibleStatuses.map(status => (
-          <div key={status} className="w-64 shrink-0 rounded-2xl bg-slate-50 p-2">
+          <div key={status} className="w-64 shrink-0 rounded-2xl bg-slate-50 p-2 lg:w-auto">
             <p className="px-1 pb-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
               {BOARD_LABELS[status]} · {lanes[status].length}
             </p>
@@ -126,7 +128,7 @@ export default function AdminBoard() {
       </div>
 
       {open && (
-        <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4" role="dialog" aria-label="Detail úkolu">
+        <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 lg:sticky lg:top-24 lg:mt-0 lg:w-96 lg:shrink-0" role="dialog" aria-label="Detail úkolu">
           <div className="flex items-start justify-between gap-3">
             <input key={open.id + 'title'} defaultValue={open.title} maxLength={200}
               onBlur={event => { const value = event.target.value.trim(); if (value && value !== open.title) void run(() => updateBoardTask(open.id, { title: value })); }}
@@ -192,6 +194,7 @@ export default function AdminBoard() {
           </button>
         </div>
       )}
+      </div>
     </section>
   );
 }
