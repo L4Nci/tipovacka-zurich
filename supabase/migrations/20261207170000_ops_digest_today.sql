@@ -1,4 +1,4 @@
--- Ranní přehled: nová sekce "Dnes se hraje" (zápasy dnešního dne podle pražského času).
+-- Ranní přehled: nová sekce "Dnes se hraje" (zápasy od teď do půlnoci pražského času).
 -- Mění se jen text přehledu. Zpětně: znovu spustit 20261207150000_ops_digest_by_tournament.sql.
 
 CREATE OR REPLACE FUNCTION tipovacka_private.ops_digest_text(p_health jsonb)
@@ -21,7 +21,8 @@ BEGIN
   FROM jsonb_array_elements(p_health -> 'checks') c
   WHERE c ->> 'status' IN ('warn', 'critical');
 
-  -- Dnes se hraje: zápasy, které začínají v dnešní den podle pražského času.
+  -- Dnes se hraje: zápasy, které ještě začnou (od teď do půlnoci pražského času).
+  -- Zápasy po půlnoci patří do přehledu dalšího dne.
   FOR r IN
     SELECT
       t.sport_id,
@@ -32,6 +33,7 @@ BEGIN
     JOIN public.tournaments t ON t.id = m.tournament_id
     WHERE t.status = 'active'
       AND m.status <> 'cancelled'
+      AND m.start_time_utc > now()
       AND (m.start_time_utc AT TIME ZONE 'Europe/Prague')::date = v_day
     GROUP BY t.sport_id, t.id, t.name
     ORDER BY t.sport_id, t.name
@@ -44,7 +46,7 @@ BEGIN
       r.first_start
     );
   END LOOP;
-  IF v_today = '' THEN v_today := E'\nDnes se nehraje žádný zápas.'; END IF;
+  IF v_today = '' THEN v_today := E'\nDo půlnoci už se nehraje žádný zápas.'; END IF;
 
   FOR r IN
     SELECT
