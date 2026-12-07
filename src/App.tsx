@@ -2563,12 +2563,12 @@ export default function App() {
   // Interní úkolník má vlastní adresu /admin/board (jen pro admina), nezávislou na lobby.
   if (user.role === 'admin' && window.location.pathname.replace(/\/+$/, '') === '/admin/board') {
     return (
-      <div className="min-h-screen bg-slate-50 pb-24 max-w-3xl mx-auto border-x border-slate-100">
-        <header className="bg-white p-6 sticky top-0 z-50 border-b border-slate-100">
+      <div className="min-h-screen w-full bg-slate-50 pb-24">
+        <header className="bg-white px-6 py-4 sticky top-0 z-50 border-b border-slate-100">
           <a href="/" className="text-xs font-black uppercase tracking-widest text-slate-400">← Zpět do aplikace</a>
-          <h1 className="pb-display mt-2 text-3xl uppercase">Úkolník</h1>
+          <h1 className="pb-display mt-1 text-3xl uppercase">Úkolník</h1>
         </header>
-        <main className="p-4">
+        <main className="p-4 lg:px-6">
           <LazyScreenErrorBoundary>
             <Suspense fallback={<DeferredScreenSkeleton />}>
               <LazyAdminBoard />
