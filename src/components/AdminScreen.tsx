@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { ShieldCheck } from 'lucide-react';
 import { Match, Team } from '../types.ts';
 import AdminOperationsPanel from './AdminOperationsPanel.tsx';
+import AdminBoard from './AdminBoard.tsx';
 
 type StageFilter = {
   id: string;
@@ -148,6 +149,8 @@ export default function AdminScreen({
       <h2 className="pb-display mb-4 flex items-center gap-2 text-3xl uppercase">
         <ShieldCheck className="w-4 h-4" /> {t.adminControls}
       </h2>
+
+      <AdminBoard />
 
       {operationsEnabled && <AdminOperationsPanel lang={lang} />}
 
