@@ -2,6 +2,9 @@
   command = "npm run build:netlify"
   publish = "dist"
   functions = "netlify/functions"
+  # Šetří kredity: nové nasazení jen když se změnilo něco, co web nebo funkce používají.
+  # Změny jen v docs/, supabase/, .github/ a skriptech nasazení nespouštějí (exit 0 = přeskočit).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public index.html package.json package-lock.json vite.config.ts tsconfig.json server netlify netlify.toml"
 
 [functions."billing-test-scheduled"]
   schedule = "*/10 * * * *"
