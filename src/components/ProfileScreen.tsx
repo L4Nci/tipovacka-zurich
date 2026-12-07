@@ -321,6 +321,14 @@ export default function ProfileScreen({
         </div>
       </div>
 
+      {user.role === 'admin' && (
+        <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+          <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">Administrace</h3>
+          <p className="mb-4 text-xs leading-relaxed text-slate-500">Úkolník a správa aplikace. Vidíš to jen ty jako admin.</p>
+          <a href="/admin/board" className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-red-600 text-xs font-black text-white">Otevřít Úkolník</a>
+        </div>
+      )}
+
       <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
         <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">{translate(lang, "profileScreen.accountSecurity")}</h3>
         <p className="mb-4 text-xs leading-relaxed text-slate-500">{translate(lang, "profileScreen.manageYourEmailPasswordAndSignedInDevicesIn")}</p>
