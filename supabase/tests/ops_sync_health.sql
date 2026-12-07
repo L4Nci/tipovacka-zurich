@@ -233,8 +233,49 @@ DO $$
 DECLARE
   v_text text := tipovacka_private.ops_digest_text(tipovacka_private.compute_sync_health());
 BEGIN
-  IF v_text NOT LIKE '%denní přehled%' OR v_text NOT LIKE '%tipů za 24 h%' THEN
+  IF v_text NOT LIKE '%denní přehled%' OR v_text NOT LIKE '%tipů za 24 h%' OR v_text NOT LIKE '%odehráno za 24 h%' THEN
     RAISE EXCEPTION 'Digest text is malformed: %', v_text;
+  END IF;
+END $$;
+
+-- Regression: "odehráno za 24 h" counts matches that STARTED in the last 24 h.
+-- A finished match that started 3 days ago but was touched just now (sync does
+-- that) must not change the digest; one that started 2 h ago must.
+DO $$
+DECLARE
+  v_before text;
+  v_after_old text;
+  v_after_new text;
+  v_template public.matches%ROWTYPE;
+BEGIN
+  SELECT m.* INTO v_template
+  FROM public.matches m JOIN public.tournaments t ON t.id = m.tournament_id
+  WHERE t.status = 'active' LIMIT 1;
+  IF NOT FOUND THEN
+    RAISE NOTICE 'digest regression skipped: no active match to copy';
+    RETURN;
+  END IF;
+
+  v_before := tipovacka_private.ops_digest_text(tipovacka_private.compute_sync_health());
+
+  INSERT INTO public.matches
+  SELECT (jsonb_populate_record(NULL::public.matches, to_jsonb(v_template) || jsonb_build_object(
+    'id', gen_random_uuid()::text, 'external_id', NULL, 'status', 'finished',
+    'start_time_utc', now() - interval '3 days', 'lock_time_utc', now() - interval '3 days',
+    'created_at', now() - interval '3 days', 'updated_at', now()))).*;
+  v_after_old := tipovacka_private.ops_digest_text(tipovacka_private.compute_sync_health());
+  IF v_after_old IS DISTINCT FROM v_before THEN
+    RAISE EXCEPTION 'Old finished match changed the digest: % vs %', v_before, v_after_old;
+  END IF;
+
+  INSERT INTO public.matches
+  SELECT (jsonb_populate_record(NULL::public.matches, to_jsonb(v_template) || jsonb_build_object(
+    'id', gen_random_uuid()::text, 'external_id', NULL, 'status', 'finished',
+    'start_time_utc', now() - interval '2 hours', 'lock_time_utc', now() - interval '2 hours',
+    'created_at', now() - interval '3 days', 'updated_at', now()))).*;
+  v_after_new := tipovacka_private.ops_digest_text(tipovacka_private.compute_sync_health());
+  IF v_after_new IS NOT DISTINCT FROM v_after_old THEN
+    RAISE EXCEPTION 'Recent finished match was not counted in the digest.';
   END IF;
 END $$;
 
