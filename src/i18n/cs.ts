@@ -547,6 +547,8 @@ export const cs = {
   "app.lobbyName": "Název lobby",
   "app.forExampleWorkFriends": "Třeba Kolegové z práce",
   "app.whoIsPlayingTogether": "Krátce: kdo spolu tipuje?",
+  "app.tipsVisibleImmediately": "Tipy ostatních vidět hned",
+  "app.tipsVisibleImmediatelyHint": "Ostatní členové uvidí tvůj tip ještě před začátkem zápasu. Zvyšuje soutěživost. Po prvním tipu už nejde změnit.",
   "app.optionalInformationForLobbyMembers": "Volitelné informace pro členy lobby.",
   "app.joiningPolicy": "Způsob vstupu",
   "app.joinImmediately": "Okamžitý vstup",

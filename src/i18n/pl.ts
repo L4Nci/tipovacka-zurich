@@ -549,6 +549,8 @@ export const pl: Record<MessageKey, string> = {
   "app.lobbyName": "Nazwa grupy",
   "app.forExampleWorkFriends": "Na przykład: Znajomi z pracy",
   "app.whoIsPlayingTogether": "Kto gra razem?",
+  "app.tipsVisibleImmediately": "Typy widoczne od razu dla wszystkich",
+  "app.tipsVisibleImmediatelyHint": "Inni członkowie widzą Twój typ jeszcze przed meczem. Podkręca rywalizację. Po pierwszym typie nie można tego zmienić.",
   "app.optionalInformationForLobbyMembers": "Opcjonalne informacje dla członków grupy.",
   "app.joiningPolicy": "Zasady dołączania",
   "app.joinImmediately": "Dołącz od razu",

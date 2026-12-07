@@ -547,6 +547,8 @@ export const en: Record<MessageKey, string> = {
   "app.lobbyName": "Lobby name",
   "app.forExampleWorkFriends": "For example, Work friends",
   "app.whoIsPlayingTogether": "Who is playing together?",
+  "app.tipsVisibleImmediately": "Show everyone's tips right away",
+  "app.tipsVisibleImmediatelyHint": "Other members can see your tip before the match starts. Adds to the rivalry. Cannot be changed after the first tip.",
   "app.optionalInformationForLobbyMembers": "Optional information for lobby members.",
   "app.joiningPolicy": "Joining policy",
   "app.joinImmediately": "Join immediately",
