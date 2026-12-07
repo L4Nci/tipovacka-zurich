@@ -1,0 +1,82 @@
+name: Nightly encrypted DB backup
+
+# Noční zálohy databáze: pg_dump -> šifrování veřejným klíčem (age) -> soukromý bucket.
+# Repozitář je veřejný, proto se dump NIKDY neukládá jako artefakt workflow.
+# Postup nastavení a obnovy: docs/backups.md
+
+on:
+  # Plánované spouštění je VYPNUTÉ, dokud vlastník nenastaví secrets (docs/backups.md).
+  # Zapnutí: odkomentovat 2 řádky níže.
+  # schedule:
+  #   - cron: '41 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Install PostgreSQL 17 client and age
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 age awscli
+
+      - name: Dump, verify, encrypt
+        env:
+          PGCONNECT_TIMEOUT: '30'
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          AGE_PUBLIC_KEY: ${{ secrets.AGE_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
+          echo "BACKUP_FILE=tipovacka-${stamp}.dump.age" >> "$GITHUB_ENV"
+          /usr/lib/postgresql/17/bin/pg_dump "$BACKUP_DATABASE_URL" \
+            --format=custom --no-owner --no-privileges \
+            --schema=public --schema=tipovacka_private \
+            --file=backup.dump
+          # Sanity: archive must be readable and contain data for core tables.
+          /usr/lib/postgresql/17/bin/pg_restore --list backup.dump > backup.list
+          for table in profiles lobbies predictions matches; do
+            grep -q "TABLE DATA public ${table} " backup.list || { echo "Missing table data: ${table}"; exit 1; }
+          done
+          age -r "$AGE_PUBLIC_KEY" -o "tipovacka-${stamp}.dump.age" backup.dump
+          rm -f backup.dump backup.list
+          test -s "tipovacka-${stamp}.dump.age"
+
+      - name: Upload to private bucket
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          aws s3 cp "$BACKUP_FILE" "s3://${R2_BUCKET}/db/${BACKUP_FILE}" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors
+          aws s3 ls "s3://${R2_BUCKET}/db/${BACKUP_FILE}" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          rm -f "$BACKUP_FILE"
+
+      - name: Notify on failure (Telegram, optional)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
+            curl -fsS -m 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=🔴 PickBravo: noční záloha databáze selhala. ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" >/dev/null || true
+          fi
