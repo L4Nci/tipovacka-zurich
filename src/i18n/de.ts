@@ -549,6 +549,8 @@ export const de: Record<MessageKey, string> = {
   "app.lobbyName": "Gruppenname",
   "app.forExampleWorkFriends": "Zum Beispiel: Kollegen",
   "app.whoIsPlayingTogether": "Wer spielt zusammen?",
+  "app.tipsVisibleImmediately": "Tipps sofort für alle sichtbar",
+  "app.tipsVisibleImmediatelyHint": "Andere Mitglieder sehen deinen Tipp schon vor Spielbeginn. Das steigert den Wettbewerb. Nach dem ersten Tipp nicht mehr änderbar.",
   "app.optionalInformationForLobbyMembers": "Optionale Informationen für Gruppenmitglieder.",
   "app.joiningPolicy": "Beitrittsregeln",
   "app.joinImmediately": "Sofort beitreten",

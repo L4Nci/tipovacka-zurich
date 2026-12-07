@@ -549,6 +549,8 @@ export const sk: Record<MessageKey, string> = {
   "app.lobbyName": "Názov lobby",
   "app.forExampleWorkFriends": "Napríklad: Kolegovia z práce",
   "app.whoIsPlayingTogether": "Kto hrá spolu?",
+  "app.tipsVisibleImmediately": "Tipy ostatných vidieť hneď",
+  "app.tipsVisibleImmediatelyHint": "Ostatní členovia uvidia tvoj tip ešte pred začiatkom zápasu. Zvyšuje súťaživosť. Po prvom tipe sa už nedá zmeniť.",
   "app.optionalInformationForLobbyMembers": "Voliteľné informácie pre členov lobby.",
   "app.joiningPolicy": "Pravidlá pripojenia",
   "app.joinImmediately": "Pripojiť sa okamžite",

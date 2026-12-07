@@ -916,6 +916,7 @@ export default function App() {
   const [tournamentCatalog, setTournamentCatalog] = useState<{id: string; name: string; sport_id: string}[]>([]);
   const [catalogError, setCatalogError] = useState('');
   const [newLobbyJoinPolicy, setNewLobbyJoinPolicy] = useState<'open' | 'approval_required'>('open');
+  const [newLobbyTipsVisible, setNewLobbyTipsVisible] = useState(true);
   const [newLobbyPrizesEnabled, setNewLobbyPrizesEnabled] = useState(false);
   const [newLobbyPrizeEntries, setNewLobbyPrizeEntries] = useState<LobbyPrizeEntry[]>([
     { position: 1, label: '' },
@@ -2054,6 +2055,7 @@ export default function App() {
         setNewLobbyShortDescription('');
         setNewLobbyLongDescription('');
         setNewLobbyJoinPolicy('open');
+        setNewLobbyTipsVisible(true);
         setNewLobbyPrizesEnabled(false);
         setNewLobbyPrizeEntries([
           { position: 1, label: '' },
@@ -2748,7 +2750,8 @@ export default function App() {
                         newLobbyShortDescription,
                         newLobbyLongDescription,
                         newLobbyJoinPolicy,
-                        prizeSelection
+                        prizeSelection,
+                        newLobbyTipsVisible
                       )
                     );
                   }} className="pb-lobby-form space-y-3">
@@ -2819,6 +2822,19 @@ export default function App() {
                         </label>
                       </div>
                     </fieldset>
+                    <label className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-3">
+                      <input
+                        type="checkbox"
+                        checked={newLobbyTipsVisible}
+                        onChange={e => setNewLobbyTipsVisible(e.target.checked)}
+                        disabled={isLobbyMutationSubmitting}
+                        className="mt-0.5"
+                      />
+                      <span>
+                        <span className="block text-[10px] font-black uppercase text-slate-700">{translate(lang, "app.tipsVisibleImmediately")}</span>
+                        <span className="mt-1 block text-[10px] font-medium leading-relaxed text-slate-500">{translate(lang, "app.tipsVisibleImmediatelyHint")}</span>
+                      </span>
+                    </label>
                     {privateLobbyPrizesEnabled && (
                       <fieldset
                         disabled={isLobbyMutationSubmitting}

@@ -567,7 +567,8 @@ export const createLobby = async (
   prizes?: {
     enabled: boolean;
     entries: LobbyPrizeEntry[];
-  }
+  },
+  tipsVisible = true
 ) => {
   const baseParams = {
     lobby_name_param: name,
@@ -589,7 +590,15 @@ export const createLobby = async (
     : await supabase.rpc("create_lobby_secure", baseParams);
 
   if (error) throw error;
-  return lobbyFromRpcRow(firstLobbyRpcRow(data as LobbyRpcRow[] | null));
+  const created = lobbyFromRpcRow(firstLobbyRpcRow(data as LobbyRpcRow[] | null));
+  if (!tipsVisible) {
+    const { error: visibilityError } = await supabase.rpc("set_lobby_tips_visibility", {
+      lobby_id_param: created.id,
+      tips_visible_param: false
+    });
+    if (visibilityError) throw visibilityError;
+  }
+  return created;
 };
 
 /**
