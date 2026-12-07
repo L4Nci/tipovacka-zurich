@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchPublicCompetitions, joinPublicCompetition, type PublicCompetition, type PublicCompetitionJoin } from './publicCompetitions.ts';
+import { filterMmaCompetitions } from './mmaVisibility.ts';
 import { forgetPublicJoin, publicPlayPath, publicPlayRoute, readPublicJoin, rememberPublicJoin } from './publicPlayIntent.ts';
 
 type JoinedCompetition = Exclude<PublicCompetitionJoin, { membership_state: 'removed' }>;
@@ -11,8 +12,10 @@ const pendingJoin = (slug: string | null, subject: string | null) => {
 const clearPending = () => { const store = storage(); if (store) forgetPublicJoin(store); };
 
 /** Public metadata is read-only. Only an explicit CTA creates a join intent. */
-export function usePublicPlay({ enabled, authenticated, subject, onJoined }: {
+export function usePublicPlay({ enabled, authenticated, subject, mmaUiEnabled = false, onJoined }: {
   enabled: boolean;
+  /** MMA competitions are hidden until the UFC flag is on (fails closed). */
+  mmaUiEnabled?: boolean;
   authenticated: boolean;
   subject: string | null;
   onJoined: (participation: JoinedCompetition, competition: PublicCompetition) => void;
@@ -21,7 +24,8 @@ export function usePublicPlay({ enabled, authenticated, subject, onJoined }: {
   const [authRequested, setAuthRequested] = useState(() => Boolean(
     new URLSearchParams(window.location.search).get('account') || pendingJoin(route?.slug ?? null, subject)
   ));
-  const [competitions, setCompetitions] = useState<PublicCompetition[]>([]);
+  const [allCompetitions, setCompetitions] = useState<PublicCompetition[]>([]);
+  const competitions = useMemo(() => filterMmaCompetitions(allCompetitions, mmaUiEnabled), [allCompetitions, mmaUiEnabled]);
   const [loading, setLoading] = useState(Boolean(enabled && (route || authenticated)));
   const [loadFailed, setLoadFailed] = useState(false);
   const [joinFailed, setJoinFailed] = useState(false);

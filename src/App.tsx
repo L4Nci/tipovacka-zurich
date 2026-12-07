@@ -36,6 +36,7 @@ import { clubCrestUrl } from './lib/teamAssets.ts';
 import { formatMatchKickoff, MATCH_TIME_ZONE } from './lib/matchTime.ts';
 import { TournamentSetup } from './components/TournamentSetup.tsx';
 import { isMmaTournament } from './lib/mma.ts';
+import { filterMmaCatalog, isMmaUiEnabled } from './lib/mmaVisibility.ts';
 import { PredictionDistribution } from './components/PredictionDistribution.tsx';
 import { CompetitionBottomNav } from './components/CompetitionBottomNav.tsx';
 import { summarizeScorePredictions } from './lib/scorePredictionDistribution.ts';
@@ -900,6 +901,7 @@ export default function App() {
   const [officialProductLoading, setOfficialProductLoading] = useState(false);
   const [officialProductError, setOfficialProductError] = useState('');
   const [productFeatureFlagsReady, setProductFeatureFlagsReady] = useState(false);
+  const mmaUiEnabled = isMmaUiEnabled(productFeatureFlags);
   const officialProductRequestRef = useRef(0);
   const officialEventDeepLinkRequestRef = useRef(0);
   const homeDashboardRequestRef = useRef(0);
@@ -940,11 +942,21 @@ export default function App() {
       if (cancelled) return;
       setTournamentCatalog(items);
       setCatalogError('');
-      setNewLobbyTournament(previous => items.some(item => item.id === previous) ? previous
-        : items.find(item => item.id === 'uefa-champions-league-2026-27')?.id || items[0]?.id || '');
     }).catch(() => { if (!cancelled) setCatalogError(translate(lang, "app.couldNotLoadCompetitionsRefreshThePage")); });
     return () => { cancelled = true; };
   }, [authStatus, lang]);
+
+  // MMA stays hidden from new entry points until `mma_ui_enabled` is on.
+  // `tournamentCatalog` itself stays complete so existing MMA lobbies still resolve.
+  const creatableCatalog = useMemo(
+    () => filterMmaCatalog(tournamentCatalog, mmaUiEnabled),
+    [tournamentCatalog, mmaUiEnabled]
+  );
+
+  useEffect(() => {
+    setNewLobbyTournament(previous => creatableCatalog.some(item => item.id === previous) ? previous
+      : creatableCatalog.find(item => item.id === 'uefa-champions-league-2026-27')?.id || creatableCatalog[0]?.id || '');
+  }, [creatableCatalog]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -1881,6 +1893,7 @@ export default function App() {
     enabled: !getInviteCodeFromLocation(window.location.pathname, window.location.search) && !officialEventSlugInput,
     authenticated: authStatus === 'authenticated' && Boolean(user),
     subject: clerkSession.subject || null,
+    mmaUiEnabled,
     onJoined: (participation, competition) => {
       // This navigation selects both IDs atomically; don't clear its tournament
       // in the older lobby-only selection effect.
@@ -2787,7 +2800,7 @@ export default function App() {
                         placeholder={translate(lang, "app.optionalInformationForLobbyMembers")}
                       />
                     </div>
-                    <TournamentSetup catalog={tournamentCatalog} value={newLobbyTournament} onChange={setNewLobbyTournament}
+                    <TournamentSetup catalog={creatableCatalog} value={newLobbyTournament} onChange={setNewLobbyTournament}
                       disabled={isLobbyMutationSubmitting} lang={lang} error={catalogError} />
                     <fieldset disabled={isLobbyMutationSubmitting}>
                       <legend className="block text-[9px] text-slate-400 font-bold uppercase mb-1">{translate(lang, "app.joiningPolicy")}</legend>
@@ -3027,7 +3040,7 @@ export default function App() {
           <LazyScreenErrorBoundary>
             <Suspense fallback={<DeferredScreenSkeleton />}>
               <LazyLobbyView
-                tournamentCatalog={tournamentCatalog}
+                tournamentCatalog={creatableCatalog}
                 lobby={activeLobby}
                 user={{ ...user, username: user.username || '' }}
                 lang={lang as Locale}
