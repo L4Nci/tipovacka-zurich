@@ -5,7 +5,7 @@ export const isGroupStage = (stage?: string | null): boolean => {
 };
 
 // Explicit catalog IDs also cover code paths that only receive a match, not the catalog.
-const hockeyTournaments = new Set(['ms-hockey-2026', 'nhl-2026-27', 'czech-extraliga-2026-27']);
+const hockeyTournaments = new Set(['ms-hockey-2026', 'iihf-wc-2027', 'nhl-2026-27', 'czech-extraliga-2026-27']);
 export const isHockeyTournament = (tournamentId?: string | null, sportId?: string | null): boolean =>
   sportId ? sportId === 'hockey' : hockeyTournaments.has(tournamentId || '');
 export const isFootballTournament = (tournamentId?: string | null): boolean => !isHockeyTournament(tournamentId);
