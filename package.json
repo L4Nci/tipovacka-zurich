@@ -22,7 +22,7 @@
     "test:football-data": "node --test scripts/football-data-dry-run.test.mjs && node --import tsx --test server/lib/footballDataSync.test.ts",
     "football-data:import": "node --import tsx scripts/football-data-import.ts",
     "hockey:import": "node --import tsx scripts/hockey-import.ts",
-    "test:hockey": "node --import tsx --test server/lib/hockeyProvider.test.ts src/lib/matchRules.test.ts",
+    "test:hockey": "node --import tsx --test server/lib/hockeyProvider.test.ts src/lib/matchRules.test.ts server/lib/iihfResultSync.test.ts",
     "test:admin-board": "node --import tsx --test src/lib/adminBoard.test.ts",
     "test:mma": "node --import tsx --test server/lib/mmaProvider.test.ts src/lib/mmaPredictions.test.ts src/lib/mmaLobbyData.test.ts server/lib/mmaPortraitSync.test.ts src/lib/mmaPortraits.test.ts src/lib/mmaSeason.test.ts src/lib/mmaMethods.test.ts src/lib/mmaVisibility.test.ts",
     "mma:import": "node --import tsx scripts/mma-import.ts",

@@ -26,3 +26,12 @@ Rozpis zápasů IIHF už zveřejnila (IIHF, NHL.com).
 1. Dry-run adaptéru proti sezóně 2026 (porovnat s oficiálními výsledky).
 2. Seed turnaje `iihf-wc-2027` + týmy + rozpis.
 3. Cron okno 13.–31. 5. + položka v semaforu.
+
+## Sync výsledků (modul `server/lib/iihfResultSync.ts`, 7. 12. 2026)
+- Funkce: `POST /.netlify/functions/sync-iihf-results` s hlavičkou `Authorization: Bearer <RESULT_SYNC_SECRET>`.
+- **Výchozí je dry-run** (jen vrátí, co by zapsal). Zápis jen s tělem `{"apply": true}`.
+- Stahuje `eventsseason.php?id=4976&s=2027`, páruje podle názvů týmů (aliasy Czech Republic/United States/Slovak Republic) a výhozu (±36 h).
+- Zapisuje přes `applyMatchResult` (atomické přepočítání tipů). Nikdy nezapíše: remízu, nedohraný zápas, zápas dřív než 150 min po výhozu, ani přepis už uloženého výsledku (konflikt jen nahlásí).
+- **Neověřeno proti živému feedu:** názvy polí (`strTimestamp`, `strStatus`, `intHomeScore`) vycházejí ze struktury TheSportsDB. Před aktivací udělat dry-run na sezóně 2026 / 2027 a porovnat s oficiálními výsledky.
+- **Cron (cron-job.org):** POST na funkci s hlavičkou Authorization, každých 10–15 min jen 13.–31. 5. 2027. Dry-run nejdřív ručně.
+- Do semaforu (`hockey_sync_state`, schéma `tipovacka_private`) se řádek přidá až při aktivaci turnaje; modul sám do privátního schématu nezapisuje.
