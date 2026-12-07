@@ -5,8 +5,10 @@ name: Nightly encrypted DB backup
 # Postup nastavení a obnovy: docs/backups.md
 
 on:
-  schedule:
-    - cron: '41 2 * * *'
+  # Plánované spouštění je VYPNUTÉ, dokud vlastník nenastaví secrets (docs/backups.md).
+  # Zapnutí: odkomentovat 2 řádky níže.
+  # schedule:
+  #   - cron: '41 2 * * *'
   workflow_dispatch:
 
 permissions:

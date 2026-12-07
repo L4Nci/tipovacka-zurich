@@ -1,5 +1,7 @@
 # Noční zálohy databáze (7. 12. 2026)
 
+**Stav: připraveno, ale plánované spouštění je vypnuté** (úkol pro vlastníka: nastavit klíč, bucket a secrets, pak odkomentovat `schedule` v `.github/workflows/db-backup.yml`). Role `backup_reader` je v DB, ale bez hesla.
+
 **Princip:** GitHub Actions každou noc (02:41 UTC) vytvoří `pg_dump`, ověří ho, **zašifruje veřejným klíčem (age)**
 a nahraje do **soukromého bucketu** (Cloudflare R2). Dump se nikdy neukládá jako artefakt workflow (repozitář je veřejný).
 Soukromý klíč na obnovu má jen vlastník (správce hesel), v repozitáři ani v Actions není.
@@ -29,7 +31,7 @@ Role `backup_reader` je jen pro čtení (`default_transaction_read_only`), nemá
    - `AGE_PUBLIC_KEY`
    - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`
    - volitelně `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (upozornění při selhání zálohy)
-5. Spusť workflow ručně (Actions → Nightly encrypted DB backup → Run workflow) a zkontroluj, že soubor v bucketu je.
+5. Odkomentuj `schedule` ve workflow. Spusť workflow ručně (Actions → Nightly encrypted DB backup → Run workflow) a zkontroluj, že soubor v bucketu je.
 
 ## Obnova a test obnovy
 ```
